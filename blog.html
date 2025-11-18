@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Islamic Blog Posts">
+    <title>Blog - Islamic Guidance Blog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">Islamic Blog</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button id="darkModeToggle">🌙</button>
+    </nav>
+</header>
+
+<main>
+    <section class="blog">
+        <h1>All Blog Posts</h1>
+
+        <!-- Search -->
+        <input type="text" id="searchInput" placeholder="Search posts by title..." onkeyup="searchPosts()">
+
+        <!-- Categories -->
+        <div class="categories">
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Stories')">Stories</button>
+            <button onclick="filterCategory('Motivation')">Motivation</button>
+            <button onclick="filterCategory('Knowledge')">Knowledge</button>
+            <button onclick="filterCategory('Duas')">Duas</button>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid" id="postsGrid">
+            <div class="post-card" data-category="Knowledge">
+                <img src="assets/images/placeholder.jpg" alt="Post 1">
+                <h3><a href="posts/post1.html">Benefits of Salah in Daily Life</a></h3>
+            </div>
+            <div class="post-card" data-category="Motivation">
+                <img src="assets/images/placeholder.jpg" alt="Post 2">
+                <h3><a href="posts/post2.html">5 Islamic Ways to Reduce Stress</a></h3>
+            </div>
+            <div class="post-card" data-category="Stories">
+                <img src="assets/images/placeholder.jpg" alt="Post 3">
+                <h3><a href="posts/post3.html">Story of Prophet Yusuf (as) – Full Moral Lessons</a></h3>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Islamic Guidance Blog | <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+<script src="assets/js/script.js"></script>
+<script>
+function searchPosts() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let posts = document.querySelectorAll('.post-card');
+    posts.forEach(post => {
+        let title = post.querySelector('h3').innerText.toLowerCase();
+        post.style.display = title.includes(input) ? '' : 'none';
+    });
+}
+function filterCategory(category) {
+    let posts = document.querySelectorAll('.post-card');
+    posts.forEach(post => {
+        if(category==='All'||post.dataset.category===category){
+            post.style.display='';
+        }else{post.style.display='none';}
+    });
+}
+</script>
+</body>
+</html>
